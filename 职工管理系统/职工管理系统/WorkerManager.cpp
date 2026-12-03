@@ -2,6 +2,7 @@
 #include <limits>
 #include <cstdio>
 #include <vector>
+#include <memory>
 #ifdef _WIN32
 #include <Windows.h>
 #endif
@@ -100,118 +101,134 @@ void WorkerManager::ExitSystem()
 void WorkerManager::Add_Emp()
 {
 	cout << "请输入添加职工数量：" << endl;
-	int addNum = 0;//保存用户的输入数量
+	int addNum = 0;
 	if (!ReadInt(addNum)) return;
-	if (addNum > 0)
-	{
-		int newSize = this->m_EmpNum + addNum;//计算添加后最新人数newsize
-		Worker ** newSpace=new Worker* [newSize]();//创建一个新的空间存放有newsize个指针的数组
-		//将原来空间下数据拷贝到新空间下
-		if (this->m_EmpArray != NULL)
-		{
-			for (int i = 0;i < this->m_EmpNum;i++)
-			{
-				newSpace[i] = this->m_EmpArray[i];
-			}
-		}
-		//批量添加新数据
-		for (int i = 0;i < addNum;i++)
-		{
-			int id;
-			string name;
-			int dSelect;
-			cout << "请输入第：" << i + 1 << "个新职工编号：" << endl;
-			if (!ReadInt(id)) return;
-			while (true)
-			{
-				bool isrepeat = false;
-				for (int j = 0;j < this->m_EmpNum;j++)
-				{
-					if (this->m_EmpArray[j]->m_Id == id)
-					{
-						isrepeat = true;
-						break;
-					}
-				}
-				for (int j = 0;j < i;j++)
-				{
-					if (newSpace[this->m_EmpNum + j]->m_Id == id)
-					{
-						isrepeat = true;
-						break;
-					}
-				}
-				if (isrepeat)
-				{
-					cout << "输入的职工编号重复，请重新输入！" << endl;
-					if (!ReadInt(id)) return;
-					}
-				else
-				{
-					break;
-				}
-			}
-			cout << "请输入第" << i + 1 << "个新职工姓名：" << endl;
-			cin >> name;
-			while (true)
-			{
-				cout << "请选择该职工的岗位：" << endl;
-				cout << "1、普通职工" << endl;
-				cout << "2、经理" << endl;
-				cout << "3、老板" << endl;
-				if (!ReadInt(dSelect)) return;
-				if (dSelect >= 1 && dSelect <= 3)
-				{
-					break;
-				}
-				cout << "输入有误，请重新输入！" << endl;
-			}
-			
 
-			Worker* worker = NULL;
-			switch (dSelect)
+	if (addNum <= 0)
+	{
+		cout << "输入数据有误" << endl;
+		system("pause");
+		system("cls");
+		return;
+	}
+
+	if (addNum > numeric_limits<int>::max() - this->m_EmpNum)
+	{
+		cout << "添加数量过大，操作已取消！" << endl;
+		system("pause");
+		system("cls");
+		return;
+	}
+
+	const int oldNum = this->m_EmpNum;
+	const int newSize = oldNum + addNum;
+
+	// 暂存新数组和新职工对象。输入中断或保存失败时，智能指针会自动释放临时资源。
+	unique_ptr<Worker*[]> newSpace(new Worker*[newSize]());
+	vector<unique_ptr<Worker>> newWorkers;
+	newWorkers.reserve(addNum);
+
+	for (int i = 0; i < oldNum; ++i)
+	{
+		newSpace[i] = this->m_EmpArray[i];
+	}
+
+	for (int i = 0; i < addNum; ++i)
+	{
+		int id = 0;
+		string name;
+		int dSelect = 0;
+
+		cout << "请输入第：" << i + 1 << "个新职工编号：" << endl;
+		if (!ReadInt(id)) return;
+
+		while (true)
+		{
+			bool isRepeat = false;
+
+			for (int j = 0; j < oldNum; ++j)
 			{
-			case 1:
-				worker = new Employee(id, name, 1);
-				break;
-			case 2:
-				worker = new Manager(id, name, 2);
-				break;
-			case 3:
-				worker = new Boss(id, name, 3);
-				break;
-			default:
-				cout << "输入错误，请重新输入岗位编号！" << endl;
-				if (!ReadInt(dSelect)) return;
-				continue;
+				if (this->m_EmpArray[j]->m_Id == id)
+				{
+					isRepeat = true;
+					break;
+				}
 			}
-			newSpace[this->m_EmpNum + i] = worker;
+
+			for (const auto& worker : newWorkers)
+			{
+				if (worker->m_Id == id)
+				{
+					isRepeat = true;
+					break;
+				}
+			}
+
+			if (!isRepeat) break;
+
+			cout << "输入的职工编号重复，请重新输入！" << endl;
+			if (!ReadInt(id)) return;
 		}
-		Worker** oldArray = this->m_EmpArray;
-		int oldNum = this->m_EmpNum;
-		bool oldEmpty = this->m_FileIsEmpty;
-		this->m_EmpArray = newSpace;
-		this->m_EmpNum = newSize;
-		this->m_FileIsEmpty = false;
-		if (this->save())
+
+		cout << "请输入第" << i + 1 << "个新职工姓名：" << endl;
+		if (!(cin >> name)) return;
+
+		while (true)
 		{
-			delete[] oldArray;
-			cout << "成功添加" << addNum << "名新职工！" << endl;
+			cout << "请选择该职工的岗位：" << endl;
+			cout << "1、普通职工" << endl;
+			cout << "2、经理" << endl;
+			cout << "3、老板" << endl;
+
+			if (!ReadInt(dSelect)) return;
+
+			if (dSelect >= 1 && dSelect <= 3) break;
+			cout << "输入有误，请重新输入！" << endl;
 		}
-		else
+
+		switch (dSelect)
 		{
-			this->m_EmpArray = oldArray;
-			this->m_EmpNum = oldNum;
-			this->m_FileIsEmpty = oldEmpty;
-			for (int i = oldNum; i < newSize; ++i) delete newSpace[i];
-			delete[] newSpace;
-			cout << "保存失败，已撤销添加！" << endl;
+		case 1:
+			newWorkers.push_back(make_unique<Employee>(id, name, 1));
+			break;
+		case 2:
+			newWorkers.push_back(make_unique<Manager>(id, name, 2));
+			break;
+		case 3:
+			newWorkers.push_back(make_unique<Boss>(id, name, 3));
+			break;
 		}
+	}
+
+	for (int i = 0; i < addNum; ++i)
+	{
+		newSpace[oldNum + i] = newWorkers[i].get();
+	}
+
+	Worker** oldArray = this->m_EmpArray;
+	const bool oldEmpty = this->m_FileIsEmpty;
+
+	this->m_EmpArray = newSpace.get();
+	this->m_EmpNum = newSize;
+	this->m_FileIsEmpty = false;
+
+	if (this->save())
+	{
+		// 保存成功后，将新对象的所有权交给 WorkerManager。
+		for (auto& worker : newWorkers) worker.release();
+		newSpace.release();
+		delete[] oldArray;
+		cout << "成功添加" << addNum << "名新职工！" << endl;
 	}
 	else
 	{
-		cout<<"输入数据有误"<<endl;
+		// 保存失败，恢复旧状态；newWorkers 自动销毁本次创建的新对象。
+		this->m_EmpArray = oldArray;
+		this->m_EmpNum = oldNum;
+		this->m_FileIsEmpty = oldEmpty;
+		cout << "保存失败，已撤销添加！" << endl;
 	}
+
 	system("pause");
 	system("cls");
 }
