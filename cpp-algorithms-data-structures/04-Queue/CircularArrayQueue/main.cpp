@@ -18,11 +18,31 @@ int main()
     q.m_push(50);
     q.m_push(60);
 
+    // The queue is now full: one array slot is intentionally left unused.
+    try
+    {
+        q.m_push(70);
+    }
+    catch (const std::runtime_error& error)
+    {
+        std::cout << error.what() << '\n';
+    }
+
     // The remaining elements should be dequeued in FIFO order.
     std::cout << q.m_pop() << '\n'; // 30
     std::cout << q.m_pop() << '\n'; // 40
     std::cout << q.m_pop() << '\n'; // 50
     std::cout << q.m_pop() << '\n'; // 60
+
+    // Dequeue from an empty queue should throw an exception.
+    try
+    {
+        q.m_pop();
+    }
+    catch (const std::runtime_error& error)
+    {
+        std::cout << error.what() << '\n';
+    }
 
     return 0;
 }
