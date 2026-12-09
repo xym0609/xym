@@ -2,7 +2,7 @@
 
 这里记录我的 C++ 学习过程、课程练习和阶段性项目，持续整理与更新。
 
-> 说明：本仓库目前保留早期练习和已有项目。\`repository-templates/\` 是未来独立仓库的起步模板，不代表对应项目已经完成。算法与数据结构的第一份实际练习暂存在 \`cpp-algorithms-data-structures/\`，后续创建独立仓库时再迁移。
+> 说明：本仓库目前保留早期练习和已有项目。`repository-templates/` 是未来独立仓库的起步模板，不代表对应项目已经完成。算法与数据结构的第一份实际练习暂存在 `cpp-algorithms-data-structures/`，后续创建独立仓库时再迁移。
 
 ## 现有项目与练习
 
@@ -25,7 +25,7 @@
 
 ## 仓库模板
 
-见 [\`repository-templates/\`](./repository-templates/)，用于后续创建独立仓库时复用。每个独立仓库都应有自己的 README、构建说明和 \`.gitignore\`。
+见 [`repository-templates/`](./repository-templates/)，用于后续创建独立仓库时复用。每个独立仓库都应有自己的 README、构建说明和 `.gitignore`。
 
 ## 学习原则
 
