@@ -29,7 +29,7 @@ front == rear
 ## 文件说明
 
 - `queue.h`：模板循环队列实现。
-- `main.cpp`：基础功能与循环回绕测试。
+- `main.cpp`：基础功能、循环回绕、队满和队空异常测试。
 
 ## 编译运行
 
@@ -45,10 +45,12 @@ g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o queue
 ```text
 10
 20
+queue is full!
 30
 40
 50
 60
+queue is empty!
 ```
 
 ## 复杂度
