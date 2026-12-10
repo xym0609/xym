@@ -13,14 +13,21 @@ public:
 template<typename T>
 class list_queue
 {
-public:
+private:
 	node<T>* front;
 	node<T>* rear;
+
+public:
 	list_queue()
 	{
 		front = nullptr;
 		rear = nullptr;
 	}
+
+	// Prevent shallow copying of the raw-pointer-owned nodes.
+	list_queue(const list_queue&) = delete;
+	list_queue& operator=(const list_queue&) = delete;
+
 	void push(T elem)
 	{
 		node<T>* ptr = new node<T>(elem);
@@ -33,10 +40,12 @@ public:
 		rear->next = ptr;
 		rear = ptr;
 	}
-	bool isempty()
+
+	bool isempty() const
 	{
 		return front == nullptr;
 	}
+
 	T pop()
 	{
 		if (isempty())
@@ -51,6 +60,7 @@ public:
 		delete temp;
 		return tempelem;
 	}
+
 	~list_queue()
 	{
 		while (front != nullptr)
@@ -62,6 +72,7 @@ public:
 		rear = nullptr;
 	}
 };
+
 int main()
 {
 	list_queue<int>q;
