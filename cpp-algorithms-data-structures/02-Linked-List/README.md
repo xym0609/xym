@@ -15,6 +15,10 @@
 02-Linked-List/
 ├── list.h
 ├── main.cpp
+├── PolynomialAddition/
+│   ├── polynomial_addition.h
+│   ├── polynomial_addition.cpp
+│   └── README.md
 └── README.md
 ```
 
@@ -74,3 +78,7 @@ g++ -std=c++11 -Wall -Wextra -pedantic main.cpp -o linked_list_demo
 - 插入接口接收调用者创建的节点指针；调用者需要保证传入节点尚未属于其他链表，并在插入失败时自行释放该节点。
 - 删除接口会直接 `delete` 被删除的节点；调用者不应继续使用该节点指针。
 - 当前示例使用裸指针和手动内存管理，后续可在学习 RAII、智能指针和拷贝控制后进一步改进。
+
+## 8. 链表应用：多项式相加
+
+[PolynomialAddition](./PolynomialAddition/) 使用单链表存储一元多项式，通过双指针归并两个按指数降序排列的链表。相同指数的系数会相加，系数和为零的项会被省略。详细算法说明、输入约束、复杂度和测试示例见该目录的 README。
