@@ -91,7 +91,7 @@ g++ -std=c++11 -Wall -Wextra -pedantic polynomial_multiplication.cpp -o polynomi
 预期结果：
 
 ```text
-2x^5 + 1x^4 + 1x^3 + 5x^2 + 5x^1 + 2x^0
+2x^5 - 2x^4 + 7x^3 - 2x^2 + 5x^1 + 2x^0
 ```
 
 该用例覆盖不同指数乘积、同指数项合并和负系数。还应测试空多项式、零系数项，以及同指数项合并后系数为零的情况。
