@@ -23,6 +23,10 @@
 │   ├── polynomial_multiplication.h
 │   ├── polynomial_multiplication.cpp
 │   └── README.md
+├── ReverseKGroup/
+│   ├── reverse_k_group.h
+│   ├── reverse_k_group.cpp
+│   └── README.md
 └── README.md
 ```
 
@@ -87,3 +91,4 @@ g++ -std=c++11 -Wall -Wextra -pedantic main.cpp -o linked_list_demo
 
 - [PolynomialAddition](./PolynomialAddition/)：使用双指针归并两个按指数降序排列的链表，完成一元多项式相加。
 - [PolynomialMultiplication](./PolynomialMultiplication/)：枚举两边的项并有序插入结果链表，完成一元多项式相乘。
+- [ReverseKGroup](./ReverseKGroup/)：每 k 个节点为一组进行反转，末尾不足 k 个节点时保持原顺序。
