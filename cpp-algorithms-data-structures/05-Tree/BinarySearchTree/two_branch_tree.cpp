@@ -42,6 +42,9 @@ private:
     T data;
     tree<T>* left;
     tree<T>* right;
+
+public:
+    T value() const { return data; }
 };
 
 template <typename T>
@@ -55,13 +58,10 @@ tree<T>* insert(T elem, tree<T>* root)
         root->right = nullptr;
     }
     else if (elem < root->data)
-    {
         root->left = insert(elem, root->left);
-    }
     else if (elem > root->data)
-    {
         root->right = insert(elem, root->right);
-    }
+
     // Duplicate values are ignored.
     return root;
 }
@@ -89,7 +89,6 @@ tree<T>* findmin(tree<T>* root)
 
     while (root->left != nullptr)
         root = root->left;
-
     return root;
 }
 
@@ -101,7 +100,6 @@ tree<T>* findmax(tree<T>* root)
 
     while (root->right != nullptr)
         root = root->right;
-
     return root;
 }
 
@@ -112,13 +110,9 @@ tree<T>* m_delete(T elem, tree<T>* root)
         return nullptr;
 
     if (elem < root->data)
-    {
         root->left = m_delete(elem, root->left);
-    }
     else if (elem > root->data)
-    {
         root->right = m_delete(elem, root->right);
-    }
     else
     {
         // Case 1: the node is a leaf.
@@ -190,12 +184,12 @@ int main()
 
     tree<int>* minimum = findmin(root);
     tree<int>* maximum = findmax(root);
-    cout << "Minimum: " << (minimum ? minimum->data : -1) << '\n';
-    cout << "Maximum: " << (maximum ? maximum->data : -1) << '\n';
+    cout << "Minimum: " << (minimum ? minimum->value() : -1) << '\n';
+    cout << "Maximum: " << (maximum ? maximum->value() : -1) << '\n';
     cout << "Find 40: " << (find(40, root) ? "found" : "not found") << '\n';
 
     root = m_delete(20, root); // Delete a leaf.
-    root = m_delete(30, root); // Delete a node with one child (after 20 is removed).
+    root = m_delete(30, root); // Delete a node with one child.
     root = m_delete(50, root); // Delete a node with two children.
 
     cout << "After deletion: ";
