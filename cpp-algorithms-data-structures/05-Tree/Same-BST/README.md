@@ -38,7 +38,7 @@
 预期输出：
 
 ```text
-yes
+no
 yes
 no
 ```
